@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>app84-return-vs-sideeffect</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 48px; }
+    input, button { padding: 10px 12px; font-size: 16px; margin: 6px; }
+    #result { margin-top: 20px; font-size: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>app84-return-vs-sideeffect ↩️ vs 🖥️</h1>
+  <p>「return で返す」関数 と 「中で表示してしまう」関数の違いを体験します</p>
+
+  <input id="textInput" type="text" placeholder="文字を入力" />
+  <button id="btnReturn">A: return型で表示</button>
+  <button id="btnSide">B: 関数内で表示</button>
+  <p id="result">👉 結果がここに出ます</p>
+
+  <script>
+    // ==================================================
+    // app84-return-vs-sideeffect / script
+    // 目的：return と 副作用（関数内表示）の違いを体験
+    // ==================================================
+
+    /*---- DOM参照 ---------------------------*/
+    // TODO: 入力欄, 2つのボタン, 結果表示を参照する
+    const textInputEl = document.getElementById('textInput');
+    const btnReturnEl = document.getElementById('btnReturn');
+    const btnSideEl = document.getElementById('btnSide');
+    const resultEl = document.getElementById('result');
+
+    /*---- 関数定義（A: return型） ---------------------------*/
+    // TODO: 引数を受け取り、加工した文字列を「返すだけ」
+    // 例: "🔁◯◯🔁" を返す（画面更新はしない）
+    const definitionAFunc = (definitionAValue) => {
+      if (definitionAValue === '') {
+        // 入力欄が空だったら
+        return "⚠️ 文字を入力してください。";
+      } else {
+        return `🔁${definitionAValue}🔁`;
+      }
+    };
+
+    /*---- 関数定義（B: 副作用型） ---------------------------*/
+    // TODO: 引数を受け取り、関数内で resultEl.textContent に直接代入
+    // 例: "🖥️◯◯🖥️" を表示（値は返さなくてもOK）
+    const definitionBFunc = (definitionBValue) => {
+      if (definitionBValue === '') {
+        resultEl.textContent = "⚠️ 文字を入力してください。";
+        return;
+      } else {
+        resultEl.textContent = `🖥${definitionBValue}🖥`;
+        return;
+      }
+    };
+
+    /*---- メイン処理（A: return型を使う） ---------------------------*/
+    // TODO: 入力値を取得 → A関数を呼ぶ → 戻り値を受け取って resultEl に表示
+    const mainAFunc = () => {
+      const textInputValue = textInputEl.value;
+      const textAValue = definitionAFunc(textInputValue);
+      resultEl.textContent = textAValue;
+    };
+
+    /*---- メイン処理（B: 副作用型を使う） ---------------------------*/
+    // TODO: 入力値を取得 → B関数を呼ぶ（この時点で表示まで完了する）
+    const mainBFunc = () => {
+      const textInputValue = textInputEl.value;
+      definitionBFunc(textInputValue);
+    };
+
+    /*---- イベント登録 ---------------------------*/
+    // TODO: 2つのボタンにそれぞれ対応するメイン処理を登録
+    btnReturnEl.addEventListener('click', () => {
+      mainAFunc();
+    });
+
+    btnSideEl.addEventListener('click', () => {
+      mainBFunc();
+    });
+  </script>
+</body>
+</html>
